@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tư vấn Xanh - tư vấn kinh doanh thực tế cho chủ cửa hàng nhỏ." />
+    <title>Tư vấn Xanh</title>
+    <style>
+      :root {
+        --green-950: #0b3b32;
+        --green-800: #16624f;
+        --green-700: #1d755c;
+        --green-100: #dff3ea;
+        --green-50: #f3faf7;
+        --cream: #fbfaf5;
+        --ink: #18302a;
+        --muted: #526760;
+        --white: #ffffff;
+        --line: #d8e4df;
+        --orange: #ef9d43;
+        --shadow: 0 16px 40px rgba(11, 59, 50, 0.11);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        overflow-x: hidden;
+        font-family: Inter, "Segoe UI", Arial, sans-serif;
+        color: var(--ink);
+        background: var(--cream);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      .container {
+        width: min(1120px, calc(100% - 40px));
+        margin-inline: auto;
+      }
+
+      .header {
+        position: sticky;
+        z-index: 20;
+        top: 0;
+        border-bottom: 1px solid rgba(216, 228, 223, 0.85);
+        background: rgba(251, 250, 245, 0.96);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav {
+        display: flex;
+        min-height: 76px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--green-950);
+        font-size: 20px;
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
+      .logo-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--green-700);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .nav-links a:hover {
+        color: var(--green-700);
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 20px;
+        color: var(--white);
+        background: var(--green-700);
+        box-shadow: 0 8px 20px rgba(29, 117, 92, 0.18);
+        cursor: pointer;
+        font-weight: 800;
+        transition: 180ms ease;
+      }
+
+      .button:hover {
+        background: var(--green-800);
+        transform: translateY(-2px);
+      }
+
+      .button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #f4b260;
+        outline-offset: 3px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 76px 0 82px;
+        background:
+          radial-gradient(circle at 87% 18%, rgba(239, 157, 67, 0.16), transparent 18%),
+          linear-gradient(135deg, var(--cream) 0%, var(--green-50) 100%);
+      }
+
+      .hero-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 64px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        color: var(--green-700);
+        font-size: 14px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 28px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--orange);
+        content: "";
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 680px;
+        margin-bottom: 20px;
+        color: var(--green-950);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(44px, 6vw, 68px);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+
+      .hero-copy {
+        max-width: 560px;
+        margin-bottom: 30px;
+        color: var(--muted);
+        font-size: 19px;
+      }
+
+      .hero-action {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .hero-note {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .hero-card {
+        position: relative;
+        min-height: 420px;
+        border: 1px solid rgba(29, 117, 92, 0.12);
+        border-radius: 28px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(223, 243, 234, 0.88)),
+          var(--green-100);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card::before,
+      .hero-card::after {
+        position: absolute;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-card::before {
+        width: 230px;
+        height: 230px;
+        right: -60px;
+        bottom: -70px;
+        background: rgba(239, 157, 67, 0.16);
+      }
+
+      .hero-card::after {
+        width: 120px;
+        height: 120px;
+        top: 32px;
+        left: 32px;
+        border: 20px solid rgba(29, 117, 92, 0.09);
+      }
+
+      .growth-card {
+        position: absolute;
+        z-index: 2;
+        width: 68%;
+        min-width: 260px;
+        right: 28px;
+        bottom: 42px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        background: var(--white);
+        box-shadow: 0 20px 50px rgba(11, 59, 50, 0.15);
+      }
+
+      .growth-label {
+        margin-bottom: 16px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .growth-value {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .growth-value strong {
+        color: var(--green-950);
+        font-size: 38px;
+        line-height: 1;
+      }
+
+      .growth-value span {
+        border-radius: 999px;
+        padding: 6px 10px;
+        color: var(--green-950);
+        background: var(--green-100);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .bars {
+        display: flex;
+        height: 112px;
+        align-items: end;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .bars span {
+        flex: 1;
+        border-radius: 6px 6px 2px 2px;
+        background: var(--green-100);
+      }
+
+      .bars span:nth-child(1) { height: 30%; }
+      .bars span:nth-child(2) { height: 45%; }
+      .bars span:nth-child(3) { height: 38%; }
+      .bars span:nth-child(4) { height: 68%; }
+      .bars span:nth-child(5) { height: 84%; background: var(--orange); }
+      .bars span:nth-child(6) { height: 100%; background: var(--green-700); }
+
+      .section {
+        padding: 82px 0;
+      }
+
+      .section-heading {
+        max-width: 650px;
+        margin: 0 auto 38px;
+        text-align: center;
+      }
+
+      .section-heading h2 {
+        margin-bottom: 12px;
+        color: var(--green-950);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 5vw, 48px);
+        line-height: 1.12;
+      }
+
+      .section-heading p {
+        color: var(--muted);
+      }
+
+      .benefits {
+        background: var(--white);
+      }
+
+      .benefit-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .benefit-card {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 28px;
+        background: var(--white);
+      }
+
+      .benefit-icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 18px;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--green-950);
+        background: var(--green-100);
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .benefit-card h3 {
+        margin-bottom: 8px;
+        color: var(--green-950);
+        font-size: 20px;
+      }
+
+      .benefit-card p {
+        margin-bottom: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .process {
+        background: var(--green-50);
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        counter-reset: steps;
+      }
+
+      .step {
+        position: relative;
+        padding-top: 18px;
+        counter-increment: steps;
+      }
+
+      .step::before {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        margin-bottom: 18px;
+        place-items: center;
+        border: 3px solid var(--white);
+        border-radius: 50%;
+        color: var(--white);
+        background: var(--green-700);
+        box-shadow: 0 0 0 1px var(--green-100);
+        content: counter(steps);
+        font-size: 18px;
+        font-weight: 900;
+      }
+
+      .step:not(:last-child)::after {
+        position: absolute;
+        height: 2px;
+        top: 45px;
+        right: -22px;
+        left: 72px;
+        background: repeating-linear-gradient(90deg, var(--green-100) 0 8px, transparent 8px 14px);
+        content: "";
+      }
+
+      .step h3 {
+        margin-bottom: 6px;
+        color: var(--green-950);
+        font-size: 20px;
+      }
+
+      .step p {
+        max-width: 280px;
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .cta-section {
+        background: var(--green-950);
+      }
+
+      .cta-grid {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: 56px;
+      }
+
+      .cta-copy {
+        color: var(--white);
+      }
+
+      .cta-copy h2 {
+        margin-bottom: 14px;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(36px, 5vw, 50px);
+        line-height: 1.12;
+      }
+
+      .cta-copy p {
+        max-width: 420px;
+        color: #d2e5de;
+      }
+
+      .form-card {
+        border-radius: 18px;
+        padding: 32px;
+        background: var(--white);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .field {
+        margin-bottom: 16px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 7px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid #b8c9c2;
+        border-radius: 8px;
+        color: var(--ink);
+        background: var(--white);
+      }
+
+      input {
+        height: 48px;
+        padding: 0 14px;
+      }
+
+      textarea {
+        min-height: 112px;
+        resize: vertical;
+        padding: 12px 14px;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: #74877f;
+      }
+
+      .form-card .button {
+        width: 100%;
+      }
+
+      .form-status {
+        min-height: 24px;
+        margin: 12px 0 0;
+        color: var(--green-800);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .footer {
+        padding: 28px 0;
+        border-top: 1px solid rgba(216, 228, 223, 0.18);
+        color: #d5e5df;
+        background: #082e27;
+        font-size: 14px;
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .footer strong {
+        color: var(--white);
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero-grid,
+        .cta-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero {
+          padding: 58px 0 64px;
+        }
+
+        .hero-card {
+          min-height: 360px;
+        }
+
+        .cta-grid {
+          gap: 34px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .container {
+          width: min(100% - 32px, 1120px);
+        }
+
+        .nav {
+          min-height: 68px;
+        }
+
+        .logo {
+          font-size: 17px;
+        }
+
+        .logo-mark {
+          width: 34px;
+          height: 34px;
+        }
+
+        .nav > .button {
+          min-height: 42px;
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+
+        h1 {
+          font-size: clamp(40px, 13vw, 54px);
+        }
+
+        .hero-copy {
+          font-size: 17px;
+        }
+
+        .hero-action {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .hero-action .button {
+          width: 100%;
+        }
+
+        .hero-note {
+          text-align: center;
+        }
+
+        .hero-card {
+          min-height: 320px;
+        }
+
+        .growth-card {
+          width: calc(100% - 32px);
+          right: 16px;
+          bottom: 16px;
+          min-width: 0;
+        }
+
+        .section {
+          padding: 64px 0;
+        }
+
+        .benefit-grid,
+        .steps,
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        .steps {
+          gap: 18px;
+        }
+
+        .step {
+          padding: 18px 18px 18px 82px;
+          border: 1px solid var(--line);
+          border-radius: 14px;
+          background: var(--white);
+        }
+
+        .step::before {
+          position: absolute;
+          top: 18px;
+          left: 18px;
+        }
+
+        .step:not(:last-child)::after {
+          display: none;
+        }
+
+        .step p {
+          max-width: none;
+        }
+
+        .cta-section {
+          padding: 64px 0;
+        }
+
+        .form-card {
+          padding: 22px 18px;
+        }
+
+        .footer-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav">
+        <a class="logo" href="#" aria-label="Tư vấn Xanh - Trang chủ">
+          <span class="logo-mark" aria-hidden="true">TX</span>
+          Tư vấn Xanh
+        </a>
+        <nav class="nav-links" aria-label="Điều hướng chính">
+          <a href="#loi-ich">Lợi ích</a>
+          <a href="#quy-trinh">Quy trình</a>
+          <a href="#lien-he">Liên hệ</a>
+        </nav>
+        <a class="button" href="#dang-ky">Đăng ký tư vấn</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Đồng hành cùng cửa hàng nhỏ</div>
+            <h1 id="hero-title">Giải pháp rõ ràng cho việc kinh doanh mỗi ngày</h1>
+            <p class="hero-copy">
+              Chúng tôi giúp bạn nhận ra vấn đề, chọn hướng đi phù hợp và có kế hoạch
+              thực tế - không rườm rà.
+            </p>
+            <div class="hero-action">
+              <a class="button" href="#dang-ky">Đăng ký tư vấn</a>
+              <span class="hero-note">Bắt đầu bằng 30 phút trao đổi</span>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-label="Minh họa kết quả tăng trưởng">
+            <div class="growth-card">
+              <div class="growth-label">Hiệu quả sau tư vấn</div>
+              <div class="growth-value">
+                <strong>+24%</strong>
+                <span>Đúng hướng</span>
+              </div>
+              <div class="bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefits" id="loi-ich" aria-labelledby="benefit-title">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Vì sao chọn chúng tôi</div>
+            <h2 id="benefit-title">Tư vấn gọn, dễ hiểu và gần gũi</h2>
+            <p>Mỗi đề xuất đều xuất phát từ điều kiện thực tế của cửa hàng bạn.</p>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">01</div>
+              <h3>Dễ hiểu</h3>
+              <p>Ngôn ngữ rõ ràng, giải thích cụ thể và không sử dụng nhiều thuật ngữ.</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">02</div>
+              <h3>Đúng nhu cầu</h3>
+              <p>Lắng nghe mô hình, mục tiêu và nguồn lực trước khi đề xuất giải pháp.</p>
+            </article>
+            <article class="benefit-card">
+              <div class="benefit-icon" aria-hidden="true">03</div>
+              <h3>Tiết kiệm thời gian</h3>
+              <p>Xác định việc quan trọng nhất để bạn có thể hành động ngay.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section process" id="quy-trinh" aria-labelledby="process-title">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow">Quy trình đơn giản</div>
+            <h2 id="process-title">Chỉ 3 bước để bắt đầu</h2>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <h3>Gửi yêu cầu</h3>
+              <p>Chia sẻ nhu cầu ngắn gọn qua form đăng ký bên dưới.</p>
+            </article>
+            <article class="step">
+              <h3>Trao đổi</h3>
+              <p>Chúng tôi cùng bạn làm rõ tình trạng và mục tiêu mong muốn.</p>
+            </article>
+            <article class="step">
+              <h3>Nhận đề xuất</h3>
+              <p>Bạn nhận các bước thực hiện phù hợp với cửa hàng của mình.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section cta-section" id="dang-ky" aria-labelledby="cta-title">
+        <div class="container cta-grid">
+          <div class="cta-copy">
+            <div class="eyebrow">Đăng ký tư vấn</div>
+            <h2 id="cta-title">Bạn đang gặp khó khăn nào?</h2>
+            <p>Điền vài thông tin cơ bản để bắt đầu cuộc trao đổi đầu tiên.</p>
+          </div>
+
+          <form class="form-card" id="consultation-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Họ tên</label>
+                <input id="name" name="name" type="text" placeholder="Nguyễn Văn An" required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="an@example.com" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="needs">Nhu cầu</label>
+              <textarea id="needs" name="needs" placeholder="Ví dụ: Tôi muốn tăng doanh thu cửa hàng..." required></textarea>
+            </div>
+            <button class="button" type="submit">Gửi yêu cầu</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="lien-he">
+      <div class="container footer-inner">
+        <strong>Tư vấn Xanh</strong>
+        <span>Email: hello@tuvanxanh.example · Điện thoại: 0900 123 456</span>
+        <span>© 2026 Tư vấn Xanh</span>
+      </div>
+    </footer>
+
+    <script>
+      const form = document.querySelector("#consultation-form");
+      const status = document.querySelector("#form-status");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        status.textContent = "Cảm ơn bạn! Đây là form minh họa và chưa gửi dữ liệu.";
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
